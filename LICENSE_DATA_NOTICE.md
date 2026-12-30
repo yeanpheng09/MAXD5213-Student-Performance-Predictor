@@ -1,0 +1,1 @@
+Dataset note: The 4,424-row file in data/ is the publicly released UCI "Predict Students' Dropout and Academic Success" dataset, provided by the user. Refer to the UCI Machine Learning Repository for the dataset's attribution and licensing information before public distribution. No new individual records or direct personal identifiers have been added by this application.

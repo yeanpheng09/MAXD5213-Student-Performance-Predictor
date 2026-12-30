@@ -1,0 +1,586 @@
+{
+  "title": "Student Academic Performance Prediction and Explainability System",
+  "selected_model": "XGBoost",
+  "classes": [
+    "Dropout",
+    "Enrolled",
+    "Graduate"
+  ],
+  "features": [
+    "Marital status",
+    "Application mode",
+    "Application order",
+    "Course",
+    "Daytime/evening attendance",
+    "Previous qualification",
+    "Previous qualification (grade)",
+    "Nacionality",
+    "Mother's qualification",
+    "Father's qualification",
+    "Mother's occupation",
+    "Father's occupation",
+    "Admission grade",
+    "Displaced",
+    "Educational special needs",
+    "Debtor",
+    "Tuition fees up to date",
+    "Gender",
+    "Scholarship holder",
+    "Age at enrollment",
+    "International",
+    "Curricular units 1st sem (credited)",
+    "Curricular units 1st sem (enrolled)",
+    "Curricular units 1st sem (evaluations)",
+    "Curricular units 1st sem (approved)",
+    "Curricular units 1st sem (grade)",
+    "Curricular units 1st sem (without evaluations)",
+    "Curricular units 2nd sem (credited)",
+    "Curricular units 2nd sem (enrolled)",
+    "Curricular units 2nd sem (evaluations)",
+    "Curricular units 2nd sem (approved)",
+    "Curricular units 2nd sem (grade)",
+    "Curricular units 2nd sem (without evaluations)",
+    "Unemployment rate",
+    "Inflation rate",
+    "GDP"
+  ],
+  "feature_groups": {
+    "Demographic": [
+      "Marital status",
+      "Nacionality",
+      "Gender",
+      "Age at enrollment",
+      "International"
+    ],
+    "Socioeconomic": [
+      "Mother's qualification",
+      "Father's qualification",
+      "Mother's occupation",
+      "Father's occupation",
+      "Displaced",
+      "Educational special needs",
+      "Debtor",
+      "Tuition fees up to date",
+      "Scholarship holder"
+    ],
+    "Academic": [
+      "Application mode",
+      "Application order",
+      "Course",
+      "Daytime/evening attendance",
+      "Previous qualification",
+      "Previous qualification (grade)",
+      "Admission grade",
+      "Curricular units 1st sem (credited)",
+      "Curricular units 1st sem (enrolled)",
+      "Curricular units 1st sem (evaluations)",
+      "Curricular units 1st sem (approved)",
+      "Curricular units 1st sem (grade)",
+      "Curricular units 1st sem (without evaluations)",
+      "Curricular units 2nd sem (credited)",
+      "Curricular units 2nd sem (enrolled)",
+      "Curricular units 2nd sem (evaluations)",
+      "Curricular units 2nd sem (approved)",
+      "Curricular units 2nd sem (grade)",
+      "Curricular units 2nd sem (without evaluations)"
+    ],
+    "Macroeconomic": [
+      "Unemployment rate",
+      "Inflation rate",
+      "GDP"
+    ]
+  },
+  "fields": {
+    "Marital status": {
+      "type": "category",
+      "min": 1.0,
+      "max": 6.0,
+      "codes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "Application mode": {
+      "type": "category",
+      "min": 1.0,
+      "max": 57.0,
+      "codes": [
+        1,
+        2,
+        5,
+        7,
+        10,
+        15,
+        16,
+        17,
+        18,
+        26,
+        27,
+        39,
+        42,
+        43,
+        44,
+        51,
+        53,
+        57
+      ]
+    },
+    "Application order": {
+      "type": "integer",
+      "min": 0.0,
+      "max": 9.0,
+      "codes": null
+    },
+    "Course": {
+      "type": "category",
+      "min": 33.0,
+      "max": 9991.0,
+      "codes": [
+        33,
+        171,
+        8014,
+        9003,
+        9070,
+        9085,
+        9119,
+        9130,
+        9147,
+        9238,
+        9254,
+        9500,
+        9556,
+        9670,
+        9773,
+        9853,
+        9991
+      ]
+    },
+    "Daytime/evening attendance": {
+      "type": "category",
+      "min": 0.0,
+      "max": 1.0,
+      "codes": [
+        0,
+        1
+      ]
+    },
+    "Previous qualification": {
+      "type": "category",
+      "min": 1.0,
+      "max": 43.0,
+      "codes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        12,
+        14,
+        15,
+        19,
+        38,
+        39,
+        40,
+        42,
+        43
+      ]
+    },
+    "Previous qualification (grade)": {
+      "type": "decimal",
+      "min": 95.0,
+      "max": 190.0,
+      "codes": null
+    },
+    "Nacionality": {
+      "type": "category",
+      "min": 1.0,
+      "max": 109.0,
+      "codes": [
+        1,
+        2,
+        6,
+        11,
+        13,
+        14,
+        17,
+        21,
+        22,
+        24,
+        25,
+        26,
+        32,
+        41,
+        62,
+        100,
+        101,
+        103,
+        105,
+        108,
+        109
+      ]
+    },
+    "Mother's qualification": {
+      "type": "category",
+      "min": 1.0,
+      "max": 44.0,
+      "codes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        11,
+        12,
+        14,
+        18,
+        19,
+        22,
+        26,
+        27,
+        29,
+        30,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ]
+    },
+    "Father's qualification": {
+      "type": "category",
+      "min": 1.0,
+      "max": 44.0,
+      "codes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        18,
+        19,
+        20,
+        22,
+        25,
+        26,
+        27,
+        29,
+        30,
+        31,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ]
+    },
+    "Mother's occupation": {
+      "type": "category",
+      "min": 0.0,
+      "max": 194.0,
+      "codes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        90,
+        99,
+        122,
+        123,
+        125,
+        131,
+        132,
+        134,
+        141,
+        143,
+        144,
+        151,
+        152,
+        153,
+        171,
+        173,
+        175,
+        191,
+        192,
+        193,
+        194
+      ]
+    },
+    "Father's occupation": {
+      "type": "category",
+      "min": 0.0,
+      "max": 195.0,
+      "codes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        90,
+        99,
+        101,
+        102,
+        103,
+        112,
+        114,
+        121,
+        122,
+        123,
+        124,
+        131,
+        132,
+        134,
+        135,
+        141,
+        143,
+        144,
+        151,
+        152,
+        153,
+        154,
+        161,
+        163,
+        171,
+        172,
+        174,
+        175,
+        181,
+        182,
+        183,
+        192,
+        193,
+        194,
+        195
+      ]
+    },
+    "Admission grade": {
+      "type": "decimal",
+      "min": 95.0,
+      "max": 190.0,
+      "codes": null
+    },
+    "Displaced": {
+      "type": "category",
+      "min": 0.0,
+      "max": 1.0,
+      "codes": [
+        0,
+        1
+      ]
+    },
+    "Educational special needs": {
+      "type": "category",
+      "min": 0.0,
+      "max": 1.0,
+      "codes": [
+        0,
+        1
+      ]
+    },
+    "Debtor": {
+      "type": "category",
+      "min": 0.0,
+      "max": 1.0,
+      "codes": [
+        0,
+        1
+      ]
+    },
+    "Tuition fees up to date": {
+      "type": "category",
+      "min": 0.0,
+      "max": 1.0,
+      "codes": [
+        0,
+        1
+      ]
+    },
+    "Gender": {
+      "type": "category",
+      "min": 0.0,
+      "max": 1.0,
+      "codes": [
+        0,
+        1
+      ]
+    },
+    "Scholarship holder": {
+      "type": "category",
+      "min": 0.0,
+      "max": 1.0,
+      "codes": [
+        0,
+        1
+      ]
+    },
+    "Age at enrollment": {
+      "type": "integer",
+      "min": 17.0,
+      "max": 70.0,
+      "codes": null
+    },
+    "International": {
+      "type": "category",
+      "min": 0.0,
+      "max": 1.0,
+      "codes": [
+        0,
+        1
+      ]
+    },
+    "Curricular units 1st sem (credited)": {
+      "type": "integer",
+      "min": 0.0,
+      "max": 20.0,
+      "codes": null
+    },
+    "Curricular units 1st sem (enrolled)": {
+      "type": "integer",
+      "min": 0.0,
+      "max": 26.0,
+      "codes": null
+    },
+    "Curricular units 1st sem (evaluations)": {
+      "type": "integer",
+      "min": 0.0,
+      "max": 45.0,
+      "codes": null
+    },
+    "Curricular units 1st sem (approved)": {
+      "type": "integer",
+      "min": 0.0,
+      "max": 26.0,
+      "codes": null
+    },
+    "Curricular units 1st sem (grade)": {
+      "type": "decimal",
+      "min": 0.0,
+      "max": 18.875,
+      "codes": null
+    },
+    "Curricular units 1st sem (without evaluations)": {
+      "type": "integer",
+      "min": 0.0,
+      "max": 12.0,
+      "codes": null
+    },
+    "Curricular units 2nd sem (credited)": {
+      "type": "integer",
+      "min": 0.0,
+      "max": 19.0,
+      "codes": null
+    },
+    "Curricular units 2nd sem (enrolled)": {
+      "type": "integer",
+      "min": 0.0,
+      "max": 23.0,
+      "codes": null
+    },
+    "Curricular units 2nd sem (evaluations)": {
+      "type": "integer",
+      "min": 0.0,
+      "max": 33.0,
+      "codes": null
+    },
+    "Curricular units 2nd sem (approved)": {
+      "type": "integer",
+      "min": 0.0,
+      "max": 20.0,
+      "codes": null
+    },
+    "Curricular units 2nd sem (grade)": {
+      "type": "decimal",
+      "min": 0.0,
+      "max": 18.571428571428573,
+      "codes": null
+    },
+    "Curricular units 2nd sem (without evaluations)": {
+      "type": "integer",
+      "min": 0.0,
+      "max": 12.0,
+      "codes": null
+    },
+    "Unemployment rate": {
+      "type": "decimal",
+      "min": 7.6,
+      "max": 16.2,
+      "codes": null
+    },
+    "Inflation rate": {
+      "type": "decimal",
+      "min": -0.8,
+      "max": 3.7,
+      "codes": null
+    },
+    "GDP": {
+      "type": "decimal",
+      "min": -4.06,
+      "max": 3.51,
+      "codes": null
+    }
+  },
+  "dataset_sha256": "3ef126de5cefff26eb11fbb4237f1a1401cb64b488e2f1d598c23cedeb4c45ae",
+  "split": "Stratified 80/20",
+  "random_seed": 42,
+  "train_count": 3539,
+  "test_count": 885,
+  "model_selection": "Highest mean five-fold training CV macro-F1",
+  "shap_scale": "Raw class margin / logit (NOT percentage-point contribution)",
+  "shap_sample_count": 180,
+  "shap_additivity_max_error": 2.6226043701171875e-06,
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "scikit-learn": "1.5.1",
+    "xgboost": "3.1.2"
+  },
+  "class_counts": {
+    "Dropout": 1421,
+    "Enrolled": 794,
+    "Graduate": 2209
+  },
+  "holdout_selected_macro_f1": 0.715927224533619
+}
